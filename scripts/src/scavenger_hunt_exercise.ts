@@ -37,32 +37,46 @@ const main = async () => {
    *
    * Create a new Transaction instance from the @mysten/sui/transactions module.
    */
+  const { Transaction } = await import("@mysten/sui/transactions");
+  const tx = new Transaction();
 
   /**
    * Task 2:
    *
    * Create a new key using the `key::new` function.
    */
+  const key = tx.moveCall({
+    target: `${PACKAGE_ID}::key::new`,
+  });
 
   /**
    * Task 3:
    *
    * Set the key code correctly using the `key::set_code` function.
    */
+  const VAULT_CODE = 745223; // Retrieved from vault object on-chain
+  tx.moveCall({
+    target: `${PACKAGE_ID}::key::set_code`,
+    arguments: [key, tx.pure.u64(VAULT_CODE)],
+  });
 
   /**
    * Task 4:
    *
    * Use the key to withdraw the `SUI` coin from the vault using the `vault::withdraw` function.
    */
-  
+  const [coin] = tx.moveCall({
+    target: `${PACKAGE_ID}::vault::withdraw`,
+    typeArguments: ['0x2::sui::SUI'],
+    arguments: [tx.object(VAULT_ID), key],
+  });
 
   /**
    * Task 5:
    *
    * Transfer the `SUI` coin to your account.
    */
-
+  tx.transferObjects([coin], keypair.getPublicKey().toSuiAddress());
 
   /**
    * Task 6:
@@ -74,7 +88,14 @@ const main = async () => {
    * Resources:
    * - Observing transaction results: https://sdk.mystenlabs.com/typescript/transaction-building/basics#observing-the-results-of-a-transaction
    */
+  const result = await suiClient.signAndExecuteTransaction({
+    transaction: tx,
+    signer: keypair,
+  });
 
+  console.log("Transaction executed successfully!");
+  console.log("Transaction digest:", result.Transaction?.digest);
+  console.log(`View on explorer: https://suiscan.xyz/testnet/tx/${result.Transaction?.digest}`);
 
   /**
    * Task 7: Run the script with the command below and ensure it works!

@@ -1,5 +1,28 @@
 # Sui Object Model and PTBs Workshop
 
+## Workshop Completion Results ✅
+
+All three lessons have been successfully completed! Here are the transaction details:
+
+### Lesson 1: Handling Returned Objects
+- **Transaction Digest**: `qPpXnPediur66yb8PTrMUAbx4Bw8UGCcTCjJtRindqp`
+- **Explorer Link**: https://suiscan.xyz/testnet/tx/qPpXnPediur66yb8PTrMUAbx4Bw8UGCcTCjJtRindqp
+- **Status**: ✅ Success - Minted and transferred SuiNFT
+
+### Lesson 2: Objects as Input
+- **Transaction Digest**: `mfVYDEA8VeXbfCWwotxaJGbbcWoDHvyUDF1iLzx5Zs9`
+- **Explorer Link**: https://suiscan.xyz/testnet/tx/mfVYDEA8VeXbfCWwotxaJGbbcWoDHvyUDF1iLzx5Zs9
+- **Status**: ✅ Success - Incremented shared counter with fee payment
+
+### Lesson 3: Scavenger Hunt
+- **Transaction Digest**: `4uuNdUJJkewawnkWQ6eAoajXygoZGP5kF8PASpzRaTL2`
+- **Explorer Link**: https://suiscan.xyz/testnet/tx/4uuNdUJJkewawnkWQ6eAoajXygoZGP5kF8PASpzRaTL2
+- **Status**: ✅ Success - Created key, withdrew SUI from vault
+
+**Wallet Address**: `0xda6fa563b05fe6b1200260a69a74b244bcbefab0659dce9ae9266da7be632c4e`
+
+---
+
 When learning Sui Move, developers are encouraged to use best practices to utilize the Sui object model and ensure on-chain object composability. Developers learn to write composable move code in a timely manner, but struggle to verify their code by deploying and executing the functionality on chain. The key to mastering the Sui object model is to pair your Sui move development sessions with interacting with on-chain objects via PTBs (Programmable Transaction Blocks). This workshop will guide you through the process of writing Sui Move code, deploying it to the Sui blockchain, and interacting with on-chain objects via PTBs.
 
 # Table of Contents

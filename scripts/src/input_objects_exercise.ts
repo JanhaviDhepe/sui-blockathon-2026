@@ -37,6 +37,8 @@ const main = async () => {
    *
    * Create a new Transaction instance from the @mysten/sui/transactions module.
    */
+  const { Transaction } = await import("@mysten/sui/transactions");
+  const tx = new Transaction();
 
   /**
    * Task 2:
@@ -48,6 +50,7 @@ const main = async () => {
    * Resources:
    * - SplitCoins: https://sdk.mystenlabs.com/typescript/transaction-building/basics
    */
+  const [feeCoin] = tx.splitCoins(tx.gas, [10]);
 
   /**
    * Task 3:
@@ -61,6 +64,10 @@ const main = async () => {
    * Resources:
    * - Object inputs: https://sdk.mystenlabs.com/typescript/transaction-building/basics#object-references
    */
+  tx.moveCall({
+    target: `${PACKAGE_ID}::counter::increment`,
+    arguments: [tx.object(COUNTER_OBJECT_ID), feeCoin],
+  });
 
   /**
    * Task 4:
@@ -72,6 +79,14 @@ const main = async () => {
    * Resources:
    * - Observing transaction results: https://sdk.mystenlabs.com/typescript/transaction-building/basics#observing-the-results-of-a-transaction
    */
+  const result = await suiClient.signAndExecuteTransaction({
+    transaction: tx,
+    signer: keypair,
+  });
+
+  console.log("Transaction executed successfully!");
+  console.log("Transaction digest:", result.Transaction?.digest);
+  console.log(`View on explorer: https://suiscan.xyz/testnet/tx/${result.Transaction?.digest}`);
 
   /**
    * Task 5: Run the script with the command below and ensure it works!
